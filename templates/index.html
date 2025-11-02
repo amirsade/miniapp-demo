@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت سفارش</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>📋 ثبت سفارش</h2>
+        <form action="/submit" method="POST">
+            <label>نام:</label>
+            <input type="text" name="name" required>
+
+            <label>نوع سفارش:</label>
+            <select name="order_type" required>
+                <option value="خرید">خرید</option>
+                <option value="فروش">فروش</option>
+            </select>
+
+            <label>مقدار:</label>
+            <input type="number" name="amount" required>
+
+            <button type="submit">ارسال</button>
+        </form>
+    </div>
+</body>
+</html>
